@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Кінотеатр NordSaga</title>
+  <meta name="description" content="Сучасний кінотеатр NordSaga: прем’єри, розклад, бронювання квитків. Яскраві емоції на великому екрані!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css" />
+  <link rel="stylesheet" href="assets/css/utilities.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="icon" type="image/png" href="/assets/img/logo.png">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти до контенту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="NordSaga – на головну">
+        <img class="logo-mark" aria-hidden="true" src="/assets/img/logo.png"></img>
+        <span class="logo-text">NordSaga</span>
+      </a>
+      <nav class="main-nav" aria-label="Головна навігація">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="movies.html">Афіша</a></li>
+          <li><a href="schedule.html">Розклад</a></li>
+          <li><a href="contact.html">Контакти</a></li>
+          <li><a href="account.html">Кабінет</a></li>
+        </ul>
+      </nav>
+      <form class="header-search" id="headerSearchForm" role="search" aria-label="Пошук по сайту">
+        <label class="sr-only" for="headerSearch">Пошук</label>
+        <input id="headerSearch" name="q" type="search" placeholder="Пошук фільмів, подій…" />
+        <button class="btn btn-primary" type="submit">Знайти</button>
+      </form>
+      <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" aria-label="Перемкнути тему">🌙</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1>Контакти та бронювання</h1>
+      <p class="muted">Заповніть форму, і ми надішлемо підтвердження на ваш email.</p>
+    </div>
+    <form id="contactForm" class="form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">Повне ім’я</label>
+          <input id="name" name="name" required minlength="2" maxlength="60" placeholder="Ім’я та прізвище" />
+          <small class="error" data-for="name"></small>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@example.com" />
+          <small class="error" data-for="email"></small>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input id="phone" name="phone" type="tel" required pattern="^\+?380\s?\(\d{2}\)\s?\d{3}-?\d{2}-?\d{2}$" placeholder="+380 (XX) XXX-XX-XX" />
+          <small class="error" data-for="phone"></small>
+        </div>
+        <div class="field">
+          <label for="movie">Фільм</label>
+          <select id="movie" name="movie" required>
+            <option value="" disabled selected>Оберіть фільм</option>
+          </select>
+          <small class="error" data-for="movie"></small>
+        </div>
+        <div class="field">
+          <label for="date">Дата</label>
+          <input id="date" name="date" type="date" required />
+          <small class="error" data-for="date"></small>
+        </div>
+        <div class="field">
+          <label for="time">Час</label>
+          <input id="time" name="time" type="time" required />
+          <small class="error" data-for="time"></small>
+        </div>
+        <div class="field">
+          <label for="tickets">Кількість квитків</label>
+          <input id="tickets" name="tickets" type="number" required min="1" max="10" value="1" />
+          <small class="error" data-for="tickets"></small>
+        </div>
+        <div class="field field-full">
+          <label for="message">Коментар</label>
+          <textarea id="message" name="message" rows="4" maxlength="500" placeholder="Побажання або уточнення…"></textarea>
+          <small class="muted">Макс. 500 символів</small>
+        </div>
+        <div class="field field-full">
+          <label class="checkbox">
+            <input id="policy" name="policy" type="checkbox" required />
+            <span>Я погоджуюсь з політикою конфіденційності</span>
+          </label>
+          <small class="error" data-for="policy"></small>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-outline" type="reset">Очистити</button>
+        <button class="btn btn-primary" type="submit">Надіслати</button>
+      </div>
+    </form>
+    <dialog id="formDialog" class="dialog">
+      <h2>Дякуємо!</h2>
+      <p>Ваш запит отримано. Ми надішлемо відповідь на email.</p>
+      <form method="dialog">
+        <button class="btn btn-primary">Гаразд</button>
+      </form>
+    </dialog>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>NordSaga</strong> – кінотеатр майбутнього. © 2025
+      </div>
+      <div class="footer-links">
+        <a href="#">Політика</a>
+        <a href="#">Умови</a>
+        <a href="mailto:info@nordsaga.cinema">info@nordsaga.cinema</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/validation.js"></script>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/schedule.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/account.js"></script>
+  <script src="assets/js/email.js"></script>
+</body>
+</html>
